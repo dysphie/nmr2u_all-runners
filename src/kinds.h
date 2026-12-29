@@ -1,5 +1,5 @@
-// The game's table of zombie kinds. Whatever spawns a zombie names a kind; its row picks other rows by weight, down to
-// one that names a body. We make slow kinds pick runners.
+// whatever spawns a zombie names a kind. its row picks other rows by weight, down to one that names a body. slow kinds
+// pick runners now
 #pragma once
 #include <cstdint>
 #include <string_view>
@@ -53,7 +53,7 @@ inline Array<Pick>* Picks(Rows& rows, uint64_t name) {
     return nullptr;
 }
 
-// name: turns text into the game's number for it.
+// name: turns text into the game's number for it
 template <class F>
 std::vector<Change> Swap(void* table, Rows& rows, F name) {
     std::vector<Change> r;
@@ -78,4 +78,4 @@ inline void Undo(Rows& rows, const std::vector<Change>& all) {
     for (auto& c : all)
         if (auto* p = Picks(rows, c.row); p && c.at < p->num) p->data[c.at] = c.was;
 }
-}  // namespace kinds
+}

@@ -1,10 +1,10 @@
-// Shamblers and walkers become runners. Crawlers stay as they are.
+// crawlers stay as they are
 #include <windows.h>
 #include "sdk/unchained.h"
 #include "sdk/game.h"
 #include "kinds.h"
 
-extern char* Unchained_Image;  // the game; tests point it at a stand-in
+extern char* Unchained_Image;  // the game, or the stand-in of the tests
 
 namespace runners {
 static const UnchainedApi* g_api;
@@ -92,7 +92,7 @@ bool Event(int event, intptr_t) {
     }
     return false;
 }
-}  // namespace runners
+}
 
 #include "sdk/native.h"
 UNCHAINED_NATIVE(runners)
